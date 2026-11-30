@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Temple Run 3D — Three.js Endless Runner</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Three.js (ES modules) via CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- UI overlay -->
+  <div id="ui">
+    <div id="hud" class="hud">
+      <div class="hud-item"><span class="label">COINS</span><span id="coins">0</span></div>
+      <div class="hud-item"><span class="label">DISTANCE</span><span id="distance">0m</span></div>
+      <div class="hud-item"><span class="label">SCORE</span><span id="score">0</span></div>
+    </div>
+
+    <div id="start-screen" class="screen active">
+      <h1>TEMPLE<br>RUN 3D</h1>
+      <p>Fully rendered 3D endless runner built with Three.js</p>
+      <div class="controls-hint">
+        <kbd>← →</kbd><kbd>A D</kbd> switch lanes&nbsp;&nbsp;
+        <kbd>↑ W</kbd><kbd>Space</kbd> jump&nbsp;&nbsp;
+        <kbd>↓ S</kbd> slide
+      </div>
+      <button id="btn-start" class="btn">Start Run</button>
+    </div>
+
+    <div id="gameover-screen" class="screen">
+      <h2>Run Over!</h2>
+      <div id="final-stats">
+        <div><span class="label">Coins</span> <span id="final-coins">0</span></div>
+        <div><span class="label">Distance</span> <span id="final-distance">0m</span></div>
+        <div><span class="label">Score</span> <span id="final-score">0</span></div>
+      </div>
+      <button id="btn-restart" class="btn">Run Again</button>
+    </div>
+
+    <!-- Mobile touch controls -->
+    <div id="mobile-controls" class="mobile-controls">
+      <button class="ctrl-btn" data-action="laneLeft">◀</button>
+      <button class="ctrl-btn" data-action="jump">↑ Jump</button>
+      <button class="ctrl-btn" data-action="laneRight">▶</button>
+      <button class="ctrl-btn" data-action="slide">↓ Slide</button>
+    </div>
+  </div>
+
+  <!-- Canvas container (Three.js renders here) -->
+  <div id="game-container"></div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

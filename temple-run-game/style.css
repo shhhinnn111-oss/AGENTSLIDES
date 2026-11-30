@@ -1,0 +1,108 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #0b1021;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #eef2ff;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game-container {
+  width: 100vw; height: 100vh;
+  display: block;
+}
+
+/* ---------- UI overlay ---------- */
+#ui {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 24px;
+  z-index: 10;
+}
+
+.hud {
+  pointer-events: none;
+  display: flex; gap: 32px;
+}
+
+.hud-item {
+  display: flex; flex-direction: column;
+  pointer-events: none;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+}
+
+.hud-item .label {
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: #9aa3b8; margin-bottom: 4px;
+}
+.hud-item span {
+  font-size: 22px; font-weight: 800; color: #fff;
+}
+
+/* ---------- Screens ---------- */
+.screen {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, rgba(11,16,33,0.85) 0%, rgba(11,16,33,0.95) 100%);
+  pointer-events: auto;
+  opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s ease;
+  text-align: center;
+  padding: 0 24px;
+}
+.screen.active { opacity: 1; visibility: visible; }
+
+h1, h2 { font-weight: 900; text-transform: uppercase; letter-spacing: 4px; margin-bottom: 12px; text-shadow: 0 4px 20px rgba(0,0,0,0.6); }
+h1 { font-size: clamp(36px, 10vw, 80px); line-height: 1.05; }
+h2 { font-size: clamp(28px, 8vw, 48px); }
+
+p { font-size: clamp(13px, 3vw, 18px); color: #c7d2fe; margin-bottom: 24px; line-height: 1.5; max-width: 460px; }
+
+.controls-hint {
+  margin-bottom: 30px; font-size: 13px; color: #9aa3b8; letter-spacing: 1px;
+}
+.controls-hint kbd {
+  display: inline-block; padding: 2px 8px; border: 1px solid #4f5d8a; border-radius: 6px;
+  background: #1c274a; color: #cfd8f7; margin: 0 4px; font-family: inherit; font-size: 12px;
+}
+
+.btn {
+  display: inline-block; padding: 14px 40px;
+  font-size: 18px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px;
+  color: #fff; background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  border: none; border-radius: 10px; cursor: pointer; pointer-events: auto;
+  box-shadow: 0 8px 24px rgba(247,147,30,0.45); transition: transform .15s, filter .15s;
+}
+.btn:active { transform: scale(0.96); filter: brightness(1.15); }
+
+#final-stats {
+  display: flex; gap: 30px; margin: 18px 0 26px; text-align: center;
+}
+#final-stats > div .label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #9aa3b8; }
+#final-stats > div span { display: block; font-size: 24px; font-weight: 900; color: #fff; margin-top: 4px; }
+
+/* ---------- Mobile controls ---------- */
+.mobile-controls {
+  position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%);
+  display: grid; grid-template-columns: 90px 90px 90px; gap: 14px;
+  pointer-events: auto; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
+}
+#ui.mobile #mobile-controls { opacity: 1; visibility: visible; }
+.ctrl-btn {
+  width: 90px; height: 90px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.25);
+  background: rgba(28,39,74,0.7); color: #fff;
+  font-size: 20px; font-weight: 900; cursor: pointer; pointer-events: auto;
+  backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center;
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+.ctrl-btn:active { background: rgba(255,107,53,0.25); border-color: #ff6b35; }
+.ctrl-btn:focus { outline: none; }
+
+/* Reduce motion on very small screens */
+@media (max-width: 500px) {
+  .mobile-controls { bottom: 22px; gap: 10px; }
+  .ctrl-btn { width: 78px; height: 78px; font-size: 16px; }
+}
